@@ -33,7 +33,7 @@ input:focus,select:focus{outline:3px solid var(--acc);outline-offset:1px}
 .ipa{font-family:"Noto Sans","Segoe UI","Arial Unicode MS",sans-serif;color:var(--mute)}
 .tag{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--chip);font-size:13px}
 .tag.lv{background:var(--acc);color:#fff;font-weight:600}
-.say{font:inherit;font-size:15px;min-width:36px;min-height:36px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;line-height:1}
+.say{font:inherit;font-size:14px;min-width:36px;min-height:36px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;line-height:1}
 .say:hover,.say:focus-visible{border-color:var(--acc);color:var(--acc)}
 .say.sm{min-width:30px;min-height:30px;font-size:13px;padding:0 6px;margin-left:6px;vertical-align:middle}
 .fam{color:var(--mute);font-size:14px;margin-top:4px}
@@ -80,7 +80,7 @@ input:focus,select:focus{outline:3px solid var(--acc);outline-offset:1px}
 <input id="q" type="search" placeholder="Search word or meaning..." aria-label="Search">
 <select id="sub" aria-label="Filter by sublist"><option value="">All sublists</option></select>
 <select id="r" aria-label="Filter by number"><option value="">All numbers</option></select>
-<select id="acc" aria-label="Pronunciation accent"><option value="en-GB">UK voice</option><option value="en-US">US voice</option></select>
+<select id="acc" aria-label="Pronunciation accent"><option value="en-GB">Examples: UK voice</option><option value="en-US">Examples: US voice</option></select>
 <button id="pr" class="btn" type="button">Print</button>
 <button id="unhide" class="btn ghost" type="button" hidden></button>
 <span class="count" id="n"></span>
@@ -90,7 +90,7 @@ input:focus,select:focus{outline:3px solid var(--acc);outline-offset:1px}
 <main class="band"><div class="wrap">
 <section id="flash" aria-label="Flashcards" hidden>
 <button id="card" type="button" aria-live="polite"></button>
-<div class="nav"><button id="pv" type="button">Previous</button><button id="fs" type="button" aria-label="Play pronunciation">🔊 Play</button><span id="pos"></span><button id="nx" type="button">Next</button><button id="sh" type="button" aria-pressed="false">Shuffle</button><button id="auto" type="button" aria-pressed="false">Auto-play</button></div>
+<div class="nav"><button id="pv" type="button">Previous</button><button id="fs" type="button" data-l="en-GB">🔊 UK</button><button id="fu" type="button" data-l="en-US">🔊 US</button><span id="pos"></span><button id="nx" type="button">Next</button><button id="sh" type="button" aria-pressed="false">Shuffle</button><button id="auto" type="button" aria-pressed="false">Auto-play</button></div>
 </section>
 <div id="list"></div>
 <p class="note" id="msg">Loading words...</p>
@@ -113,14 +113,15 @@ const synth=window.speechSynthesis;let voices=[];
 function loadVoices(){voices=synth?synth.getVoices():[]}
 if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else $('nosound').hidden=false;
 $('acc').value=get('ielts-accent','en-GB');$('acc').addEventListener('change',()=>put('ielts-accent',$('acc').value));
-function speak(text){
+function speak(text,lg){
   if(!synth)return;synth.cancel();
-  const u=new SpeechSynthesisUtterance(text),lang=$('acc').value;
+  const lang=lg||$('acc').value,u=new SpeechSynthesisUtterance(text);
   const v=voices.find(v=>v.lang===lang&&/natural|google|online/i.test(v.name))||voices.find(v=>v.lang===lang)||voices.find(v=>v.lang.startsWith('en'));
-  if(v)u.voice=v;u.lang=lang;u.rate=.9;synth.speak(u);
+  if(v)u.voice=v;u.lang=lang;if(voices.length&&!voices.some(x=>x.lang===lang)){$('nosound').textContent='This device has no '+(lang==='en-US'?'US':'UK')+' voice installed, so it plays the closest English voice.';$('nosound').hidden=false}u.rate=.9;synth.speak(u);
 }
-document.addEventListener('click',e=>{const b=e.target.closest('.say');if(b){e.stopPropagation();speak(b.dataset.t)}});
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(b){e.stopPropagation();speak(b.dataset.t,b.dataset.l)}});
 const say=(t,sm)=>`<button class="say${sm?' sm':''}" type="button" data-t="${esc(t)}" aria-label="Play: ${esc(t)}">🔊</button>`;
+const say2=t=>`<button class="say" type="button" data-t="${esc(t)}" data-l="en-GB" aria-label="UK pronunciation: ${esc(t)}">🔊 UK</button><button class="say" type="button" data-t="${esc(t)}" data-l="en-US" aria-label="US pronunciation: ${esc(t)}">🔊 US</button>`;
 // List
 function ranges(){const max=Math.max(0,...all.map(w=>w.no));let h='<option value="">All numbers</option>';for(let a=1;a<=max;a+=10)h+=`<option value="${a}">${a}–${Math.min(a+9,max)}</option>`;$('r').innerHTML=h;
   $('sub').innerHTML='<option value="">All sublists</option>'+[...new Set(all.map(w=>w.sublist))].sort((a,b)=>a-b).map(s=>`<option value="${s}">Sublist ${s}</option>`).join('')}
@@ -130,7 +131,7 @@ function entry(w){
   const co=w.coll.map(c=>`<li><b lang="en">${esc(c.en)}</b>${c.vi?` <span>– ${esc(c.vi)}</span>`:''}</li>`).join('');
   const ex=w.ex.map(x=>`<li lang="en">${esc(x)}${say(x,1)}</li>`).join('');
   return `<article class="entry"><div class="no">${w.no}</div><div>
-  <div class="head"><b lang="en">${esc(w.term)}</b>${say(w.term)}<span class="ipa">${esc(w.ipa)}</span><span class="tag">${esc(w.pos)}</span><span class="tag lv">Sublist ${w.sublist}</span><button class="del" type="button" data-id="${esc(w.id)}" aria-label="Delete ${esc(w.term)}">Delete</button></div>
+  <div class="head"><b lang="en">${esc(w.term)}</b>${say2(w.term)}<span class="ipa">${esc(w.ipa)}</span><span class="tag">${esc(w.pos)}</span><span class="tag lv">Sublist ${w.sublist}</span><button class="del" type="button" data-id="${esc(w.id)}" aria-label="Delete ${esc(w.term)}">Delete</button></div>
   ${w.family?`<div class="fam" lang="en">Word family: ${esc(w.family)}</div>`:''}
   <div class="cols"><div class="sec"><h3>Meaning</h3><ol>${vi}</ol></div>
   <div class="sec coll"><h3>Collocations</h3><ul>${co}</ul></div></div>
@@ -175,7 +176,7 @@ $('tf').addEventListener('click',()=>{show('flash');if(auto&&cur())speak(cur().t
 $('card').addEventListener('click',()=>{back=!back;draw()});
 $('pv').addEventListener('click',()=>go(-1));
 $('nx').addEventListener('click',()=>go(1));
-$('fs').addEventListener('click',()=>{const w=cur();if(w)speak(back?(w.ex[0]||w.term):w.term)});
+['fs','fu'].forEach(id=>$(id).addEventListener('click',()=>{const w=cur();if(w)speak(back?(w.ex[0]||w.term):w.term,$(id).dataset.l)}));
 $('sh').addEventListener('click',()=>{mix=!mix;$('sh').setAttribute('aria-pressed',mix);deal(true)});
 $('auto').setAttribute('aria-pressed',auto);
 $('auto').addEventListener('click',()=>{auto=!auto;put('ielts-auto',auto?'1':'0');$('auto').setAttribute('aria-pressed',auto)});

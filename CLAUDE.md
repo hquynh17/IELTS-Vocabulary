@@ -23,7 +23,7 @@ Trả lời chủ repo bằng tiếng Việt, ngắn gọn. Giao diện web toà
 
 ## Web
 - Tab List: tìm kiếm, lọc theo Sublist, nhóm 10 số, nút Print; mỗi từ có nghĩa + định nghĩa tiếng Anh, collocations, ví dụ.
-- Âm thanh: nút 🔊 dùng giọng đọc có sẵn của trình duyệt (Web Speech API), chọn giọng UK/US. Không có file âm thanh riêng.
+- Âm thanh: mỗi từ có 2 nút 🔊 UK và 🔊 US; ví dụ đọc theo giọng chọn ở ô "Examples voice". Dùng giọng đọc có sẵn của trình duyệt (Web Speech API), không có file âm thanh riêng.
 - Tab Flashcards: mặt trước từ + IPA, mặt sau nghĩa + ví dụ; có Shuffle và Auto-play.
 - Nút Delete chỉ ẩn từ trên trình duyệt đang dùng (localStorage).
 - Giữ thiết kế đơn giản, không thêm thư viện hay bước build.
