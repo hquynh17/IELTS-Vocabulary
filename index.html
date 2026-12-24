@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IELTS Vocabulary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141c);--ink:light-dark(#141821,#e8ebf1);--mute:light-dark(#5b6475,#9aa3b5);--line:light-dark(#e3e6ec,#262d3a);--band:light-dark(#173a8a,#0d1f4d);--acc:#ff5a36;--chip:light-dark(#eef2fb,#1b2335)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{background:var(--band);color:#fff}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0;opacity:.85}
+.wrap{max-width:1100px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid transparent;background:#fff;color:#141821}
+input{flex:1 1 220px}
+input:focus,select:focus{outline:3px solid var(--acc);outline-offset:1px}
+.count{color:#fff;opacity:.85;font-size:14px}
+.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid #ffffff66;font-weight:400}
+.tabs{display:flex;gap:8px;margin-top:20px}
+.tabs button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid #ffffff66;background:transparent;color:#fff;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:#173a8a;border-color:#fff}
+.entry{border-bottom:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:3em 1fr;gap:0 12px}
+.entry .no{color:var(--mute);font-variant-numeric:tabular-nums;padding-top:4px}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.head b{font-size:22px;font-weight:800}
+.ipa{font-family:"Noto Sans","Segoe UI","Arial Unicode MS",sans-serif;color:var(--mute)}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--chip);font-size:13px}
+.tag.lv{background:var(--acc);color:#fff;font-weight:600}
+.say{font:inherit;font-size:15px;min-width:36px;min-height:36px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;line-height:1}
+.say:hover,.say:focus-visible{border-color:var(--acc);color:var(--acc)}
+.say.sm{min-width:30px;min-height:30px;font-size:13px;padding:0 6px;margin-left:6px;vertical-align:middle}
+.fam{color:var(--mute);font-size:14px;margin-top:4px}
+.sec{margin-top:10px}
+.sec h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 4px;font-weight:600}
+.sec ol,.sec ul{margin:0;padding-left:1.3em}
+.sec li{margin:2px 0}
+.def{display:block;font-style:italic;color:var(--mute);font-size:15px}
+.coll b{font-weight:600}
+.coll span{color:var(--mute)}
+.ex li{font-style:italic}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 24px}
+.del{font:inherit;font-size:13px;min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;margin-left:auto}
+.del:hover,.del:focus-visible{color:var(--acc);border-color:var(--acc)}
+.note{color:var(--mute);padding:24px 0}
+#flash{max-width:680px;margin:0 auto}
+#card{font:inherit;color:var(--ink);width:100%;min-height:340px;padding:28px 24px;border:1px solid var(--line);border-radius:18px;background:var(--chip);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;overflow-wrap:anywhere}
+#card .w{font-size:clamp(28px,6vw,42px);line-height:1.15;font-weight:800}
+#card .ipa{font-size:20px}
+#card .m{font-size:clamp(18px,3.6vw,24px);line-height:1.4;font-weight:600}
+#card .ex{font-size:17px;font-style:italic}
+#card .hint{font-size:13px;color:var(--mute);margin-top:8px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:16px}
+.nav button{font:inherit;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.nav button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#pos{min-width:5.5em;text-align:center;font-variant-numeric:tabular-nums}
+.tabs button:focus-visible,#card:focus-visible,.nav button:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:#141821;color:#fff;padding:10px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 24px #0004}
+#toast button{font:inherit;background:var(--acc);color:#fff;border:0;border-radius:8px;min-height:36px;padding:4px 12px;cursor:pointer}
+@media(max-width:600px){.entry{grid-template-columns:2.2em 1fr}.head b{font-size:20px}}
+@media print{
+ .tabs,#flash,header .bar,.del,.say,#toast{display:none!important}
+ header{background:none;color:#000;padding-block:8px}body{background:#fff;color:#000;font-size:11px}
+ .band{padding-block:8px}.entry{padding:8px 0;break-inside:avoid;border-color:#ccc}.head b{font-size:14px}.def,.fam{font-size:10px}.tag{font-size:9px}
+}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>IELTS Vocabulary</h1>
+<p>Academic Word List – 570 headwords for IELTS Reading &amp; Listening. Sublist 1 = most frequent, Sublist 10 = least frequent.</p>
+<div class="tabs"><button id="tl" type="button" aria-pressed="true">List</button><button id="tf" type="button" aria-pressed="false">Flashcards</button></div>
+<div class="bar">
+<input id="q" type="search" placeholder="Search word or meaning..." aria-label="Search">
+<select id="sub" aria-label="Filter by sublist"><option value="">All sublists</option></select>
+<select id="r" aria-label="Filter by number"><option value="">All numbers</option></select>
+<select id="acc" aria-label="Pronunciation accent"><option value="en-GB">UK voice</option><option value="en-US">US voice</option></select>
+<button id="pr" class="btn" type="button">Print</button>
+<button id="unhide" class="btn ghost" type="button" hidden></button>
+<span class="count" id="n"></span>
+</div>
+</div></header>
+
+<main class="band"><div class="wrap">
+<section id="flash" aria-label="Flashcards" hidden>
+<button id="card" type="button" aria-live="polite"></button>
+<div class="nav"><button id="pv" type="button">Previous</button><button id="fs" type="button" aria-label="Play pronunciation">🔊 Play</button><span id="pos"></span><button id="nx" type="button">Next</button><button id="sh" type="button" aria-pressed="false">Shuffle</button><button id="auto" type="button" aria-pressed="false">Auto-play</button></div>
+</section>
+<div id="list"></div>
+<p class="note" id="msg">Loading words...</p>
+<p class="note" id="nosound" hidden>This browser has no speech voices, so the 🔊 buttons will not play. Try Chrome, Edge or Safari.</p>
+<div id="toast" hidden><span id="tmsg"></span><button id="undo" type="button">Undo</button></div>
+</div></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const KEY='ielts-hidden';
+let all=[],words=[],hidden=new Set(),last=null,tt;
+try{hidden=new Set(JSON.parse(get(KEY,'[]')))}catch(e){}
+const save=()=>put(KEY,JSON.stringify([...hidden]));
+// Speech
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){voices=synth?synth.getVoices():[]}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else $('nosound').hidden=false;
+$('acc').value=get('ielts-accent','en-GB');$('acc').addEventListener('change',()=>put('ielts-accent',$('acc').value));
+function speak(text){
+  if(!synth)return;synth.cancel();
+  const u=new SpeechSynthesisUtterance(text),lang=$('acc').value;
+  const v=voices.find(v=>v.lang===lang&&/natural|google|online/i.test(v.name))||voices.find(v=>v.lang===lang)||voices.find(v=>v.lang.startsWith('en'));
+  if(v)u.voice=v;u.lang=lang;u.rate=.9;synth.speak(u);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(b){e.stopPropagation();speak(b.dataset.t)}});
+const say=(t,sm)=>`<button class="say${sm?' sm':''}" type="button" data-t="${esc(t)}" aria-label="Play: ${esc(t)}">🔊</button>`;
+// List
+function ranges(){const max=Math.max(0,...all.map(w=>w.no));let h='<option value="">All numbers</option>';for(let a=1;a<=max;a+=10)h+=`<option value="${a}">${a}–${Math.min(a+9,max)}</option>`;$('r').innerHTML=h;
+  $('sub').innerHTML='<option value="">All sublists</option>'+[...new Set(all.map(w=>w.sublist))].sort((a,b)=>a-b).map(s=>`<option value="${s}">Sublist ${s}</option>`).join('')}
+let shown=[],mode='list',deck=[],at=0,back=false,mix=false,auto=get('ielts-auto','0')==='1';
+function entry(w){
+  const vi=w.vi.map((m,i)=>`<li>${esc(m)}${w.en[i]?`<span class="def" lang="en">${esc(w.en[i])}</span>`:''}</li>`).join('');
+  const co=w.coll.map(c=>`<li><b lang="en">${esc(c.en)}</b>${c.vi?` <span>– ${esc(c.vi)}</span>`:''}</li>`).join('');
+  const ex=w.ex.map(x=>`<li lang="en">${esc(x)}${say(x,1)}</li>`).join('');
+  return `<article class="entry"><div class="no">${w.no}</div><div>
+  <div class="head"><b lang="en">${esc(w.term)}</b>${say(w.term)}<span class="ipa">${esc(w.ipa)}</span><span class="tag">${esc(w.pos)}</span><span class="tag lv">Sublist ${w.sublist}</span><button class="del" type="button" data-id="${esc(w.id)}" aria-label="Delete ${esc(w.term)}">Delete</button></div>
+  ${w.family?`<div class="fam" lang="en">Word family: ${esc(w.family)}</div>`:''}
+  <div class="cols"><div class="sec"><h3>Meaning</h3><ol>${vi}</ol></div>
+  <div class="sec coll"><h3>Collocations</h3><ul>${co}</ul></div></div>
+  <div class="sec ex"><h3>Examples</h3><ol>${ex}</ol></div>
+  </div></article>`;
+}
+function render(){
+  words=all.filter(w=>!hidden.has(w.id));
+  const q=$('q').value.trim().toLowerCase(),sb=+$('sub').value,r=+$('r').value;
+  const list=words.filter(w=>(!sb||w.sublist===sb)&&(!r||(w.no>=r&&w.no<r+10))&&(!q||[w.term,w.family,...w.vi,...w.en,...w.coll.map(c=>c.en+' '+c.vi)].join(' ').toLowerCase().includes(q)));
+  $('list').innerHTML=list.map(entry).join('');
+  shown=list;deal();
+  $('n').textContent=list.length+' / '+words.length+' words';
+  const h=all.filter(w=>hidden.has(w.id)).length;
+  $('unhide').hidden=!h;$('unhide').textContent='Show '+h+' deleted word'+(h>1?'s':'');
+  $('msg').hidden=!!list.length;if(!list.length&&all.length)$('msg').textContent='No matching words.';
+}
+// Flashcards
+function deal(again){
+  const ids=shown.map(w=>w.id),cur=deck[at];
+  if(again||ids.length!==deck.length||ids.some(i=>!deck.includes(i))){
+    deck=ids;
+    if(mix)for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+    const k=again?-1:deck.indexOf(cur);at=k<0?0:k;if(k<0)back=false;
+  }
+  draw();
+}
+const cur=()=>all.find(x=>x.id===deck[at]);
+function draw(){
+  const w=cur();
+  $('flash').hidden=mode!=='flash'||!w;$('list').hidden=mode==='flash';
+  if(!w)return;
+  $('card').innerHTML=back
+    ?`<span class="m">${w.vi.map(esc).join('<br>')}</span><span class="ex" lang="en">${esc(w.ex[0]||'')}</span><span class="hint">Tap to see the word</span>`
+    :`<span class="w" lang="en">${esc(w.term)}</span><span class="ipa">${esc(w.ipa)} · ${esc(w.pos)}</span><span class="hint">Tap to see the meaning</span>`;
+  $('pos').textContent=(at+1)+' / '+deck.length;
+}
+function go(d){if(!deck.length)return;at=(at+d+deck.length)%deck.length;back=false;draw();if(auto&&cur())speak(cur().term)}
+function show(m){mode=m;$('tl').setAttribute('aria-pressed',m==='list');$('tf').setAttribute('aria-pressed',m==='flash');draw()}
+$('tl').addEventListener('click',()=>show('list'));
+$('tf').addEventListener('click',()=>{show('flash');if(auto&&cur())speak(cur().term)});
+$('card').addEventListener('click',()=>{back=!back;draw()});
+$('pv').addEventListener('click',()=>go(-1));
+$('nx').addEventListener('click',()=>go(1));
+$('fs').addEventListener('click',()=>{const w=cur();if(w)speak(back?(w.ex[0]||w.term):w.term)});
+$('sh').addEventListener('click',()=>{mix=!mix;$('sh').setAttribute('aria-pressed',mix);deal(true)});
+$('auto').setAttribute('aria-pressed',auto);
+$('auto').addEventListener('click',()=>{auto=!auto;put('ielts-auto',auto?'1':'0');$('auto').setAttribute('aria-pressed',auto)});
+document.addEventListener('keydown',e=>{if(mode!=='flash'||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);if(e.key===' '){e.preventDefault();back=!back;draw()}});
+// Actions
+$('pr').addEventListener('click',()=>{show('list');const r=$('r').value,t=document.title;document.title='IELTS Vocabulary'+(r?' '+r+'-'+(+r+9):'');print();document.title=t});
+['q','sub','r'].forEach(id=>$(id).addEventListener('input',render));
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('.del');if(!b)return;
+  const w=all.find(x=>x.id===b.dataset.id);if(!w)return;
+  hidden.add(w.id);save();last=w.id;render();
+  $('tmsg').textContent='Deleted "'+w.term+'"';$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;last=null},8000);
+});
+$('undo').addEventListener('click',()=>{if(!last)return;hidden.delete(last);save();last=null;$('toast').hidden=true;render()});
+$('unhide').addEventListener('click',()=>{hidden.clear();save();render()});
+fetch('words.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  all=d.sort((a,b)=>a.no-b.no);ranges();
+  if(!all.length)$('msg').textContent='No words yet.';
+  render();
+}).catch(()=>{$('msg').textContent='Could not load words. Try reopening the page.'});
+}
+</script>
+</body>
+</html>
