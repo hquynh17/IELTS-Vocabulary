@@ -124,7 +124,7 @@ input:focus,select:focus{outline:3px solid var(--acc);outline-offset:1px}
 <main class="band"><div class="wrap">
 <section id="flash" aria-label="Flashcards" hidden>
 <button id="card" type="button" aria-live="polite"></button>
-<div class="nav"><button id="pv" type="button">Previous</button><button id="fs" type="button" data-l="en-GB">🔊 UK</button><button id="fu" type="button" data-l="en-US">🔊 US</button><label id="pos"><input id="posn" type="number" min="1" inputmode="numeric" aria-label="Go to card number"><span id="tot"></span></label><button id="nx" type="button">Next</button><button id="sh" type="button" aria-pressed="false">Shuffle</button><button id="auto" type="button" aria-pressed="false">Auto-play</button></div>
+<div class="nav"><button id="pv" type="button">Previous</button><button id="fs" type="button" data-l="en-GB">🔊 UK</button><button id="fu" type="button" data-l="en-US">🔊 US</button><label id="pos"><input id="posn" type="number" min="1" inputmode="numeric" aria-label="Go to card number"><span id="tot"></span></label><button id="nx" type="button">Next</button><button id="sh" type="button" aria-pressed="false">Shuffle</button><button id="rv" type="button" aria-pressed="false" title="Show the Vietnamese meaning first">Reverse: VI → EN</button><button id="auto" type="button" aria-pressed="false">Auto-play</button></div>
 <div class="nav"><button id="fk" class="st" type="button">Known</button><button id="fl2" class="st" type="button">Learned</button><button id="fb" class="st" type="button" hidden>Study again</button></div>
 </section>
 <div id="list"></div>
@@ -216,19 +216,23 @@ function deal(again){
   draw();
 }
 const cur=()=>all.find(x=>x.id===deck[at]);
+let rev=false;try{rev=localStorage.getItem('ielts-rev')==='1'}catch(e){}
 function draw(){
   const w=cur();
   const fm=mode==='flash'||mode==='learned';
   $('flash').hidden=!fm||!w;$('list').hidden=fm;
   $('fk').hidden=$('fl2').hidden=mode!=='flash';$('fb').hidden=mode!=='learned';
   if(!w)return;
-  $('card').innerHTML=back
-    ?`<span class="m">${w.vi.map(esc).join('<br>')}</span><span class="ex" lang="en">${esc(w.ex[0]||'')}</span><span class="hint">Tap to see the word</span>`
-    :`<span class="w" lang="en">${esc(w.term)}</span><span class="ipa">${esc(w.ipa)} · ${esc(w.pos)}</span><span class="hint">Tap to see the meaning</span>`;
+  const word=`<span class="w" lang="en">${esc(w.term)}</span><span class="ipa">${esc(w.ipa)} · ${esc(w.pos)}</span>`;
+  $('card').innerHTML=rev
+    ?(back?`${word}<span class="m">${w.vi.map(esc).join('<br>')}</span><span class="ex" lang="en">${esc(w.ex[0]||'')}</span><span class="hint">Tap to flip back</span>`
+          :`<span class="m">${w.vi.map(esc).join('<br>')}</span><span class="ipa">${esc(w.pos)}</span><span class="hint">Guess the English word, then tap</span>`)
+    :(back?`<span class="m">${w.vi.map(esc).join('<br>')}</span><span class="ex" lang="en">${esc(w.ex[0]||'')}</span><span class="hint">Tap to see the word</span>`
+          :`${word}<span class="hint">Tap to see the meaning</span>`);
   if(document.activeElement!==$('posn'))$('posn').value=at+1;$('posn').max=deck.length;$('tot').textContent='/ '+deck.length;
   if(posMem[mode]!==deck[at]){posMem[mode]=deck[at];try{localStorage.setItem('ielts-pos',JSON.stringify(posMem))}catch(e){}}
 }
-function go(d){if(!deck.length)return;at=(at+d+deck.length)%deck.length;back=false;draw();if(auto&&cur())speak(cur().term)}
+function go(d){if(!deck.length)return;at=(at+d+deck.length)%deck.length;back=false;draw();if(auto&&!rev&&cur())speak(cur().term)}
 function jump(){const v=parseInt($('posn').value,10);if(!deck.length||isNaN(v))return draw();at=Math.min(Math.max(v,1),deck.length)-1;back=false;draw()}
 $('posn').addEventListener('change',jump);
 $('posn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();jump();$('posn').blur()}});
@@ -266,11 +270,13 @@ $('addf').addEventListener('submit',e=>{e.preventDefault();if(!tok)return;
   op(a=>{if(!a.some(x=>x.id===id))a.push(w)},'Thêm từ '+no+': '+term);
   $('addf').reset();$('aerr').textContent='Added #'+no+' "'+term+'"';$('a_term').focus()});
 $('tl').addEventListener('click',()=>show('list'));
-$('tf').addEventListener('click',()=>{show('flash');if(auto&&cur())speak(cur().term)});
-$('card').addEventListener('click',()=>{back=!back;draw()});
+$('tf').addEventListener('click',()=>{show('flash');if(auto&&!rev&&cur())speak(cur().term)});
+$('card').addEventListener('click',()=>{back=!back;draw();if(auto&&rev&&back&&cur())speak(cur().term)});
 $('pv').addEventListener('click',()=>go(-1));
 $('nx').addEventListener('click',()=>go(1));
 ['fs','fu'].forEach(id=>$(id).addEventListener('click',()=>{const w=cur();if(w)speak(back?(w.ex[0]||w.term):w.term,$(id).dataset.l)}));
+$('rv').setAttribute('aria-pressed',rev);
+$('rv').addEventListener('click',()=>{rev=!rev;back=false;$('rv').setAttribute('aria-pressed',rev);try{localStorage.setItem('ielts-rev',rev?'1':'0')}catch(e){}draw()});
 $('sh').addEventListener('click',()=>{mix=!mix;$('sh').setAttribute('aria-pressed',mix);deal(true)});
 $('auto').setAttribute('aria-pressed',auto);
 $('auto').addEventListener('click',()=>{auto=!auto;put('ielts-auto',auto?'1':'0');$('auto').setAttribute('aria-pressed',auto)});
