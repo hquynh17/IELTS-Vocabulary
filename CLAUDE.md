@@ -25,5 +25,7 @@ Trả lời chủ repo bằng tiếng Việt, ngắn gọn. Giao diện web toà
 - Tab List: tìm kiếm, lọc theo Sublist, nhóm 10 số, nút Print; mỗi từ có nghĩa + định nghĩa tiếng Anh, collocations, ví dụ.
 - Âm thanh: mỗi từ có 2 nút 🔊 UK và 🔊 US; ví dụ đọc theo giọng chọn ở ô "Examples voice". Dùng giọng đọc có sẵn của trình duyệt (Web Speech API), không có file âm thanh riêng.
 - Tab Flashcards: mặt trước từ + IPA, mặt sau nghĩa + ví dụ; có Shuffle và Auto-play.
-- Nút Delete chỉ ẩn từ trên trình duyệt đang dùng (localStorage).
+- Mỗi từ có nút Known (chuyển vào tab Archive) và Learned (chuyển vào tab Learned, dạng flashcard, có nút Study again để học lại). Trạng thái lưu trong trường `status` của `words.json` ("known" / "learned").
+- Nút **Connect GitHub**: dùng chung token với web GMAT (cùng localStorage key `gh-token` trên hquynh17.github.io); token cần quyền Contents read/write cho repo này. Khi đã kết nối, + Add / Delete / Known / Learned ghi thẳng vào `words.json` qua GitHub API (mỗi thao tác là một commit). Chưa kết nối, hoặc token không có quyền repo này, thì các nút chỉ lưu trên trình duyệt.
+- Vì web tự commit, **luôn `git pull` trước khi sửa `words.json`** và giữ nguyên trường `status`.
 - Giữ thiết kế đơn giản, không thêm thư viện hay bước build.
