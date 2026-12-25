@@ -26,22 +26,22 @@ input:focus,select:focus{outline:3px solid var(--acc);outline-offset:1px}
 .tabs{display:flex;gap:8px;margin-top:20px}
 .tabs button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid #ffffff66;background:transparent;color:#fff;cursor:pointer}
 .tabs button[aria-pressed=true]{background:#fff;color:#173a8a;border-color:#fff}
-.entry{border-bottom:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:3em 1fr;gap:0 12px}
+.entry{font-size:14px;border-bottom:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:3em 1fr;gap:0 12px}
 .entry .no{color:var(--mute);font-variant-numeric:tabular-nums;padding-top:4px}
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.head b{font-size:22px;font-weight:800}
+.head b{font-size:18px;font-weight:800}
 .ipa{font-family:"Noto Sans","Segoe UI","Arial Unicode MS",sans-serif;color:var(--mute)}
 .tag{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--chip);font-size:13px}
 .tag.lv{background:var(--acc);color:#fff;font-weight:600}
 .say{font:inherit;font-size:14px;min-width:36px;min-height:36px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;line-height:1}
 .say:hover,.say:focus-visible{border-color:var(--acc);color:var(--acc)}
 .say.sm{min-width:30px;min-height:30px;font-size:13px;padding:0 6px;margin-left:6px;vertical-align:middle}
-.fam{color:var(--mute);font-size:14px;margin-top:4px}
+.fam{color:var(--mute);font-size:13px;margin-top:4px}
 .sec{margin-top:10px}
 .sec h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 4px;font-weight:600}
 .sec ol,.sec ul{margin:0;padding-left:1.3em}
 .sec li{margin:2px 0}
-.def{display:block;font-style:italic;color:var(--mute);font-size:15px}
+.def{display:block;font-style:italic;color:var(--mute);font-size:13px}
 .coll b{font-weight:600}
 .coll span{color:var(--mute)}
 .ex li{font-style:italic}
@@ -56,6 +56,9 @@ input:focus,select:focus{outline:3px solid var(--acc);outline-offset:1px}
 #card .m{font-size:clamp(18px,3.6vw,24px);line-height:1.4;font-weight:600}
 #card .ex{font-size:17px;font-style:italic}
 #card .hint{font-size:13px;color:var(--mute);margin-top:8px}
+#card .tip{font-size:16px;line-height:1.5;padding:8px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+#cam{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+#cam:hover,#cam:focus-visible{border-color:var(--acc);color:var(--acc)}
 .nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:16px}
 .nav button{font:inherit;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .nav button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -65,7 +68,7 @@ input:focus,select:focus{outline:3px solid var(--acc);outline-offset:1px}
 .tabs button:focus-visible,#card:focus-visible,.nav button:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);top:16px;z-index:9;background:#141821;color:#fff;padding:10px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 24px #0004}
 #toast button{font:inherit;background:var(--acc);color:#fff;border:0;border-radius:8px;min-height:36px;padding:4px 12px;cursor:pointer}
-@media(max-width:600px){.entry{grid-template-columns:2.2em 1fr}.head b{font-size:20px}}
+@media(max-width:600px){.entry{grid-template-columns:2.2em 1fr}.head b{font-size:17px}}
 @media print{
  .tabs,#flash,header .bar,.del,.say,#toast{display:none!important}
  header{background:none;color:#000;padding-block:8px}body{background:#fff;color:#000;font-size:11px}
@@ -124,7 +127,7 @@ input:focus,select:focus{outline:3px solid var(--acc);outline-offset:1px}
 <main class="band"><div class="wrap">
 <section id="flash" aria-label="Flashcards" hidden>
 <button id="card" type="button" aria-live="polite"></button>
-<div class="nav"><button id="pv" type="button">Previous</button><button id="fs" type="button" data-l="en-GB">🔊 UK</button><button id="fu" type="button" data-l="en-US">🔊 US</button><label id="pos"><input id="posn" type="number" min="1" inputmode="numeric" aria-label="Go to card number"><span id="tot"></span></label><button id="nx" type="button">Next</button><button id="sh" type="button" aria-pressed="false">Shuffle</button><button id="rv" type="button" aria-pressed="false" title="Show the Vietnamese meaning first">Reverse: VI → EN</button><button id="auto" type="button" aria-pressed="false">Auto-play</button></div>
+<div class="nav"><button id="pv" type="button">Previous</button><button id="fs" type="button" data-l="en-GB">🔊 UK</button><button id="fu" type="button" data-l="en-US">🔊 US</button><a id="cam" target="_blank" rel="noopener" title="Open in Cambridge Dictionary to hear the real recording">Cambridge</a><label id="pos"><input id="posn" type="number" min="1" inputmode="numeric" aria-label="Go to card number"><span id="tot"></span></label><button id="nx" type="button">Next</button><button id="sh" type="button" aria-pressed="false">Shuffle</button><button id="rv" type="button" aria-pressed="false" title="Show the Vietnamese meaning first">Reverse: VI → EN</button><button id="auto" type="button" aria-pressed="false">Auto-play</button></div>
 <div class="nav"><button id="fk" class="st" type="button">Known</button><button id="fl2" class="st" type="button">Learned</button><button id="fb" class="st" type="button" hidden>Study again</button></div>
 </section>
 <div id="list"></div>
@@ -221,13 +224,15 @@ function draw(){
   const w=cur();
   const fm=mode==='flash'||mode==='learned';
   $('flash').hidden=!fm||!w;$('list').hidden=fm;
-  $('fk').hidden=$('fl2').hidden=mode!=='flash';$('fb').hidden=mode!=='learned';
+  $('fk').hidden=!fm;$('fl2').hidden=mode!=='flash';$('fb').hidden=mode!=='learned';
+  $('cam').href='https://dictionary.cambridge.org/search/direct/?datasetsearch=english&q='+encodeURIComponent(w.term);
   if(!w)return;
+  const tipH=w.tip?`<span class="tip"><b>Tip:</b> ${esc(w.tip)}</span>`:'';
   const word=`<span class="w" lang="en">${esc(w.term)}</span><span class="ipa">${esc(w.ipa)} · ${esc(w.pos)}</span>`;
   $('card').innerHTML=rev
-    ?(back?`${word}<span class="m">${w.vi.map(esc).join('<br>')}</span><span class="ex" lang="en">${esc(w.ex[0]||'')}</span><span class="hint">Tap to flip back</span>`
+    ?(back?`${word}<span class="m">${w.vi.map(esc).join('<br>')}</span><span class="ex" lang="en">${esc(w.ex[0]||'')}</span>${tipH}<span class="hint">Tap to flip back</span>`
           :`<span class="m">${w.vi.map(esc).join('<br>')}</span><span class="ipa">${esc(w.pos)}</span><span class="hint">Guess the English word, then tap</span>`)
-    :(back?`<span class="m">${w.vi.map(esc).join('<br>')}</span><span class="ex" lang="en">${esc(w.ex[0]||'')}</span><span class="hint">Tap to see the word</span>`
+    :(back?`<span class="m">${w.vi.map(esc).join('<br>')}</span><span class="ex" lang="en">${esc(w.ex[0]||'')}</span>${tipH}<span class="hint">Tap to see the word</span>`
           :`${word}<span class="hint">Tap to see the meaning</span>`);
   if(document.activeElement!==$('posn'))$('posn').value=at+1;$('posn').max=deck.length;$('tot').textContent='/ '+deck.length;
   if(posMem[mode]!==deck[at]){posMem[mode]=deck[at];try{localStorage.setItem('ielts-pos',JSON.stringify(posMem))}catch(e){}}
