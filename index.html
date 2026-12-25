@@ -59,7 +59,9 @@ input:focus,select:focus{outline:3px solid var(--acc);outline-offset:1px}
 .nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:16px}
 .nav button{font:inherit;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .nav button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-#pos{min-width:5.5em;text-align:center;font-variant-numeric:tabular-nums}
+#pos{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+#posn{width:4.5em;min-height:44px;padding:6px 8px;text-align:center;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit}
+#posn::-webkit-inner-spin-button{opacity:.4}
 .tabs button:focus-visible,#card:focus-visible,.nav button:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);top:16px;z-index:9;background:#141821;color:#fff;padding:10px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 24px #0004}
 #toast button{font:inherit;background:var(--acc);color:#fff;border:0;border-radius:8px;min-height:36px;padding:4px 12px;cursor:pointer}
@@ -122,7 +124,7 @@ input:focus,select:focus{outline:3px solid var(--acc);outline-offset:1px}
 <main class="band"><div class="wrap">
 <section id="flash" aria-label="Flashcards" hidden>
 <button id="card" type="button" aria-live="polite"></button>
-<div class="nav"><button id="pv" type="button">Previous</button><button id="fs" type="button" data-l="en-GB">🔊 UK</button><button id="fu" type="button" data-l="en-US">🔊 US</button><span id="pos"></span><button id="nx" type="button">Next</button><button id="sh" type="button" aria-pressed="false">Shuffle</button><button id="auto" type="button" aria-pressed="false">Auto-play</button></div>
+<div class="nav"><button id="pv" type="button">Previous</button><button id="fs" type="button" data-l="en-GB">🔊 UK</button><button id="fu" type="button" data-l="en-US">🔊 US</button><label id="pos"><input id="posn" type="number" min="1" inputmode="numeric" aria-label="Go to card number"><span id="tot"></span></label><button id="nx" type="button">Next</button><button id="sh" type="button" aria-pressed="false">Shuffle</button><button id="auto" type="button" aria-pressed="false">Auto-play</button></div>
 <div class="nav"><button id="fk" class="st" type="button">Known</button><button id="fl2" class="st" type="button">Learned</button><button id="fb" class="st" type="button" hidden>Study again</button></div>
 </section>
 <div id="list"></div>
@@ -175,6 +177,7 @@ const say2=t=>`<button class="say" type="button" data-t="${esc(t)}" data-l="en-G
 // List
 function ranges(){const max=Math.max(0,...all.map(w=>w.no));let h='<option value="">All numbers</option>';for(let a=1;a<=max;a+=10)h+=`<option value="${a}">${a}–${Math.min(a+9,max)}</option>`;$('r').innerHTML=h;
   $('sub').innerHTML='<option value="">All sublists</option>'+[...new Set(all.map(w=>w.sublist))].filter(Boolean).sort((a,b)=>a-b).map(s=>`<option value="${s}">Sublist ${s}</option>`).join('')}
+let posMem={};try{posMem=JSON.parse(localStorage.getItem('ielts-pos')||'{}')}catch(e){}
 let shown=[],mode='list',deck=[],at=0,back=false,mix=false,auto=get('ielts-auto','0')==='1';
 function entry(w){
   const vi=w.vi.map((m,i)=>`<li>${esc(m)}${w.en[i]?`<span class="def" lang="en">${esc(w.en[i])}</span>`:''}</li>`).join('');
@@ -204,7 +207,7 @@ function render(){
 }
 // Flashcards
 function deal(again){
-  const ids=shown.map(w=>w.id),cur=deck[at];
+  const ids=shown.map(w=>w.id),cur=deck.length?deck[at]:posMem[mode];
   if(again||ids.length!==deck.length||ids.some(i=>!deck.includes(i))){
     deck=ids;
     if(mix)for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
@@ -222,9 +225,13 @@ function draw(){
   $('card').innerHTML=back
     ?`<span class="m">${w.vi.map(esc).join('<br>')}</span><span class="ex" lang="en">${esc(w.ex[0]||'')}</span><span class="hint">Tap to see the word</span>`
     :`<span class="w" lang="en">${esc(w.term)}</span><span class="ipa">${esc(w.ipa)} · ${esc(w.pos)}</span><span class="hint">Tap to see the meaning</span>`;
-  $('pos').textContent=(at+1)+' / '+deck.length;
+  if(document.activeElement!==$('posn'))$('posn').value=at+1;$('posn').max=deck.length;$('tot').textContent='/ '+deck.length;
+  if(posMem[mode]!==deck[at]){posMem[mode]=deck[at];try{localStorage.setItem('ielts-pos',JSON.stringify(posMem))}catch(e){}}
 }
 function go(d){if(!deck.length)return;at=(at+d+deck.length)%deck.length;back=false;draw();if(auto&&cur())speak(cur().term)}
+function jump(){const v=parseInt($('posn').value,10);if(!deck.length||isNaN(v))return draw();at=Math.min(Math.max(v,1),deck.length)-1;back=false;draw()}
+$('posn').addEventListener('change',jump);
+$('posn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();jump();$('posn').blur()}});
 function show(m){if(mode!==m){mode=m;deck=[];at=0;back=false}[['tl','list'],['tf','flash'],['tn','learned'],['ta','archive']].forEach(([id,v])=>$(id).setAttribute('aria-pressed',m===v));render()}
 $('tn').addEventListener('click',()=>show('learned'));
 $('ta').addEventListener('click',()=>show('archive'));
